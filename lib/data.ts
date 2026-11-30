@@ -436,6 +436,19 @@ export const projects: Project[] = [
     githubRepo: 'NCD',
   },
   {
+    id: 31,
+    title: 'Kyerɛ Me',
+    summary: 'Mobile Money scam awareness, tailored to who is listening.',
+    kind: 'health',
+    year: 'Nov 2026',
+    status: 'Hackathon build',
+    description:
+      'Built by team ECOP (Prince, Cyril, Eva and Maafia) at the InnoFemme Mobile Money Fraud Hackathon, KNUST, Kumasi. Short story-style videos and voice notes explain common MoMo scams, written separately for elders, youth, market women and blind users. An optional short course runs on a chat bot and pays GHS 5 in airtime on completion. WhatsApp is the intended channel; the demo ran on Telegram. Prince built the course bot. The team also designed Escrow, a USSD flow that holds a buyer\'s payment until delivery is confirmed.',
+    tags: ['Fraud awareness', 'Mobile Money', 'Chat bot', 'Hackathon'],
+    links: [],
+    featured: false,
+  },
+  {
     id: 22,
     title: 'Mabia Voice Line',
     summary: 'A voice line submitted to SafeTech Africa HackLab 2026.',
@@ -646,6 +659,14 @@ export const projects: Project[] = [
 /*  Research: papers and agenda                                         */
 /* ------------------------------------------------------------------ */
 
+export const preprint = {
+  title: 'Machine Translation for Kusaal: A Parallel Corpus and an Open-Source System',
+  venue: 'Research Square preprint',
+  date: 'Nov 2026',
+  doi: '10.21203/rs.3.rs-11887406/v1',
+  href: 'https://www.researchsquare.com/article/rs-11887406/v1',
+}
+
 export const papers = {
   status: 'In preparation with Dr. Anthony Agoswin Musah (Kusaal linguist, University of Education, Winneba). Not yet submitted.',
   titles: [
@@ -816,7 +837,7 @@ export const experience = [
     org: null as string | null,
     period: '2026',
     description:
-      'GreenRes Hackathon (GreenReS), DesignPxD Student AI Hackathon (Forge), Scripture in New Frontiers (Dawuro), Gloo Hackathon (Wake the Word), SafeTech Africa HackLab (Mabia Voice Line) and the AMD Developer Cloud Hackathon (HyperFlow, team entry).',
+      'GreenRes Hackathon (GreenReS), DesignPxD Student AI Hackathon (Forge), Scripture in New Frontiers (Dawuro), Gloo Hackathon (Wake the Word), SafeTech Africa HackLab (Mabia Voice Line), the InnoFemme Mobile Money Fraud Hackathon (Kyerɛ Me, team entry) and the AMD Developer Cloud Hackathon (HyperFlow, team entry).',
     current: false,
   },
 ]
