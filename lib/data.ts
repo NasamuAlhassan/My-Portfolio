@@ -946,6 +946,20 @@ export const certifications: Recognition[] = [
 
   // Certifications
   {
+    title: 'Global Entrepreneurship and Business Essentials Bootcamp',
+    issuer: 'Thunderbird School of Global Management, Arizona State University (Najafi 100 Million Learners Global Initiative)',
+    date: 'November 2026',
+    type: 'certification',
+    description: 'Completed as a requirement for the InnoFemme Mobile Money Fraud Hackathon.',
+  },
+  {
+    title: 'Artificial Intelligence for Global Entrepreneurs and Professionals',
+    issuer: 'Thunderbird School of Global Management, Arizona State University (Najafi 100 Million Learners Global Initiative)',
+    date: 'November 2026',
+    type: 'certification',
+    description: 'Completed as a requirement for the InnoFemme Mobile Money Fraud Hackathon.',
+  },
+  {
     title: 'British Airways Data Science Job Simulation',
     issuer: 'British Airways via Forage',
     date: 'September 2026',

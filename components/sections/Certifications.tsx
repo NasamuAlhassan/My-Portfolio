@@ -6,6 +6,8 @@ import Reveal from '@/components/motion/Reveal'
 
 /** Gallery titles, newest first — the gallery follows this order. */
 const knownTitles: Record<string, string> = {
+  'thunderbird-business-bootcamp': 'Global Entrepreneurship and Business Essentials Bootcamp (Thunderbird, ASU)',
+  'thunderbird-ai-entrepreneurs': 'Artificial Intelligence for Global Entrepreneurs and Professionals (Thunderbird, ASU)',
   'british-airways-forage': 'British Airways Data Science Job Simulation (Forage)',
   'techcrush-data-science': 'TechCrush Data Science Bootcamp',
   'greenres-bootcamp': 'GreenRes Hackathon Virtual Bootcamp (Africa Climate Collaborative, UG)',
