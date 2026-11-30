@@ -438,12 +438,12 @@ export const projects: Project[] = [
   {
     id: 31,
     title: 'Kyerɛ Me',
-    summary: 'Mobile Money scam awareness, tailored to who is listening.',
+    summary: 'Mobile Money scam-awareness videos, tailored to each viewer. Top-five finalist.',
     kind: 'health',
     year: 'Nov 2026',
-    status: 'Hackathon build',
+    status: 'Top-five finalist',
     description:
-      'Built by team ECOP (Prince, Cyril, Eva and Maafia) at the InnoFemme Mobile Money Fraud Hackathon, KNUST, Kumasi. Short story-style videos and voice notes explain common MoMo scams, written separately for elders, youth, market women and blind users. An optional short course runs on a chat bot and pays GHS 5 in airtime on completion. WhatsApp is the intended channel; the demo ran on Telegram. Prince built the course bot. The team also designed Escrow, a USSD flow that holds a buyer\'s payment until delivery is confirmed.',
+      'Top-five finalist at the InnoFemme Mobile Money Fraud Hackathon, KNUST, Kumasi, built by team ECOP (Prince, Cyril, Eva and Maafia). Short story-style videos and voice notes explain common MoMo scams, written separately for elders, youth, market women and blind users. An optional short course runs on a chat bot and pays GHS 5 in airtime on completion. WhatsApp is the intended channel; the demo ran on Telegram. Prince built the course bot. The team also designed Escrow, a USSD flow that holds a buyer\'s payment until delivery is confirmed.',
     tags: ['Fraud awareness', 'Mobile Money', 'Chat bot', 'Hackathon'],
     links: [],
     featured: false,
@@ -837,7 +837,7 @@ export const experience = [
     org: null as string | null,
     period: '2026',
     description:
-      'GreenRes Hackathon (GreenReS), DesignPxD Student AI Hackathon (Forge), Scripture in New Frontiers (Dawuro), Gloo Hackathon (Wake the Word), SafeTech Africa HackLab (Mabia Voice Line), the InnoFemme Mobile Money Fraud Hackathon (Kyerɛ Me, team entry) and the AMD Developer Cloud Hackathon (HyperFlow, team entry).',
+      'GreenRes Hackathon (GreenReS), DesignPxD Student AI Hackathon (Forge), Scripture in New Frontiers (Dawuro), Gloo Hackathon (Wake the Word), SafeTech Africa HackLab (Mabia Voice Line), the InnoFemme Mobile Money Fraud Hackathon (Kyerɛ Me, top-five finalist) and the AMD Developer Cloud Hackathon (HyperFlow, team entry).',
     current: false,
   },
 ]
@@ -885,6 +885,12 @@ export const certifications: Recognition[] = [
     title: 'Top-five finalist, Tɛkyerɛma Pa Hackathon',
     issuer: 'MTN Ghana and the University of Ghana HCI Lab, with Nexus',
     date: 'Oct 2026',
+    type: 'award',
+  },
+  {
+    title: 'Top-five finalist, InnoFemme Mobile Money Fraud Hackathon',
+    issuer: 'KNUST, Kumasi, with Kyerɛ Me (team ECOP)',
+    date: 'Nov 2026',
     type: 'award',
   },
   {
