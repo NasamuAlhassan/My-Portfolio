@@ -3,7 +3,7 @@
 import Disclosure from '@/components/Disclosure'
 import Reveal from '@/components/motion/Reveal'
 import CorpusBar from '@/components/CorpusBar'
-import { papers } from '@/lib/data'
+import { papers, preprint } from '@/lib/data'
 
 const METHOD = [
   {
@@ -24,7 +24,7 @@ const METHOD = [
   {
     n: '04',
     title: 'Mining Wikipedia for a second register',
-    body: 'Anchor-first alignment on shared numbers and proper names (no GPU), then MT-bridged verification with sentence embeddings and chrF++, then 503 borderline pairs judged by hand. From 1,170 comparable articles it produced 13,659 verified pairs and lifted English to Kusaal by 12.8 BLEU on the Wikipedia benchmark, while the original test set held steady.',
+    body: 'Anchor-first alignment on shared numbers and proper names (no GPU), then MT-bridged verification with sentence embeddings and chrF++, then 503 borderline pairs adjudicated by an LLM, with a 100-pair native-speaker check planned. From 1,170 comparable articles it produced 13,659 verified pairs and lifted English to Kusaal by 12.8 BLEU on the Wikipedia benchmark, while the original test set held steady.',
   },
   {
     n: '05',
@@ -92,7 +92,19 @@ export default function Research() {
         {/* Papers */}
         <div className="mt-16 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <Reveal>
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-faint">Papers in preparation</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-faint">Preprint</p>
+            <a
+              href={preprint.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 block max-w-reading font-serif text-xl leading-snug text-ink underline decoration-forest/40 underline-offset-4 hover:decoration-forest"
+            >
+              {preprint.title}
+            </a>
+            <p className="mt-2 font-mono text-[11px] text-ink-faint">
+              {preprint.venue} · {preprint.date} · doi:{preprint.doi}
+            </p>
+            <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-faint">Papers in preparation</p>
             <p className="mt-4 max-w-reading font-sans text-[15px] leading-[1.7] text-ink-muted">{papers.status}</p>
             <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-faint">Talk</p>
             <p className="mt-3 max-w-reading font-sans text-[15px] leading-[1.7] text-ink-muted">
