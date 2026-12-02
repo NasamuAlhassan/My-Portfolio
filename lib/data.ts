@@ -726,6 +726,7 @@ export const moments = [
   { src: '/moments/tekyerema-pa-pitch.jpg', caption: 'Presenting Nexus at the Tɛkyerɛma Pa Hackathon grand finale', place: 'University of Ghana · 31 Oct 2026', wide: true },
   { src: '/moments/tekyerema-pa-team-nexus.jpg', caption: 'Team Nexus at the podium', place: 'Tɛkyerɛma Pa Hackathon 2026' },
   { src: '/moments/tekyerema-pa-finalists.jpg', caption: 'The five finalist teams on stage', place: 'Tɛkyerɛma Pa Hackathon 2026' },
+  { src: '/moments/innofemme-mmfh-team-ecop.jpg', caption: 'Team ECOP at the Mobile Money Fraud Hackathon (Kyerɛ Me, top five)', place: 'KNUST, Kumasi · 26–28 Nov 2026', wide: true },
   { src: '/moments/tekyerema-pa-congratulations.jpg', caption: 'Congratulations after the final', place: 'Tɛkyerɛma Pa Hackathon 2026' },
   { src: '/moments/google-tech-talk-portrait.jpg', caption: 'Google Research Africa Student Tech-Talk', place: 'Accra · 31 Jul 2026', tall: true },
   { src: '/moments/google-tech-talk-group.jpg', caption: 'After presenting the Kusaal-English MT work', place: 'Accra · 31 Jul 2026' },
