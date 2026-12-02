@@ -946,6 +946,15 @@ export const certifications: Recognition[] = [
 
   // Certifications
   {
+    title: 'Mobile Money Fraud Hackathon 2026, Certificate of Participation',
+    issuer: 'InnoFemme Hack4Equity Program, KNUST, Kumasi',
+    date: '28 November 2026',
+    type: 'certification',
+    description:
+      'Built and tested a solution to social engineering scams with team ECOP. Our project, Kyerɛ Me, was a top-five finalist.',
+    credential: 'Certificate ID MMFH26-P006-BUSP8',
+  },
+  {
     title: 'Global Entrepreneurship and Business Essentials Bootcamp',
     issuer: 'Thunderbird School of Global Management, Arizona State University (Najafi 100 Million Learners Global Initiative)',
     date: 'November 2026',
