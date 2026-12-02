@@ -726,6 +726,7 @@ export const moments = [
   { src: '/moments/tekyerema-pa-pitch.jpg', caption: 'Presenting Nexus at the Tɛkyerɛma Pa Hackathon grand finale', place: 'University of Ghana · 31 Oct 2026', wide: true },
   { src: '/moments/tekyerema-pa-team-nexus.jpg', caption: 'Team Nexus at the podium', place: 'Tɛkyerɛma Pa Hackathon 2026' },
   { src: '/moments/tekyerema-pa-finalists.jpg', caption: 'The five finalist teams on stage', place: 'Tɛkyerɛma Pa Hackathon 2026' },
+  { src: '/moments/innofemme-mmfh-team-ecop.jpg', caption: 'Team ECOP at the Mobile Money Fraud Hackathon (Kyerɛ Me, top five)', place: 'KNUST, Kumasi · 26–28 Nov 2026', wide: true },
   { src: '/moments/tekyerema-pa-congratulations.jpg', caption: 'Congratulations after the final', place: 'Tɛkyerɛma Pa Hackathon 2026' },
   { src: '/moments/google-tech-talk-portrait.jpg', caption: 'Google Research Africa Student Tech-Talk', place: 'Accra · 31 Jul 2026', tall: true },
   { src: '/moments/google-tech-talk-group.jpg', caption: 'After presenting the Kusaal-English MT work', place: 'Accra · 31 Jul 2026' },
@@ -945,6 +946,15 @@ export const certifications: Recognition[] = [
   },
 
   // Certifications
+  {
+    title: 'Mobile Money Fraud Hackathon 2026, Certificate of Participation',
+    issuer: 'InnoFemme Hack4Equity Program, KNUST, Kumasi',
+    date: '28 November 2026',
+    type: 'certification',
+    description:
+      'Built and tested a solution to social engineering scams with team ECOP. Our project, Kyerɛ Me, was a top-five finalist.',
+    credential: 'Certificate ID MMFH26-P006-BUSP8',
+  },
   {
     title: 'Global Entrepreneurship and Business Essentials Bootcamp',
     issuer: 'Thunderbird School of Global Management, Arizona State University (Najafi 100 Million Learners Global Initiative)',

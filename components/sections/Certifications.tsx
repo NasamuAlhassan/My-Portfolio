@@ -6,6 +6,7 @@ import Reveal from '@/components/motion/Reveal'
 
 /** Gallery titles, newest first — the gallery follows this order. */
 const knownTitles: Record<string, string> = {
+  'innofemme-mmfh-2026': 'Mobile Money Fraud Hackathon 2026, Certificate of Participation (InnoFemme Hack4Equity)',
   'thunderbird-business-bootcamp': 'Global Entrepreneurship and Business Essentials Bootcamp (Thunderbird, ASU)',
   'thunderbird-ai-entrepreneurs': 'Artificial Intelligence for Global Entrepreneurs and Professionals (Thunderbird, ASU)',
   'british-airways-forage': 'British Airways Data Science Job Simulation (Forage)',
