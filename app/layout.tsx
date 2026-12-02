@@ -27,7 +27,7 @@ const jetbrains = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://princenasamualhassan.cv'),
+  metadataBase: new URL('https://prince-alhassan.vercel.app'),
   title: {
     default: 'Prince Nasamu Alhassan · Accessibility and language technology for Africa',
     template: '%s · Prince Nasamu Alhassan',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: 'Prince Nasamu Alhassan · Independent researcher',
     description: 'Speech, translation and assistive AI for African languages and the people mainstream technology leaves out.',
     type: 'website',
-    url: 'https://princenasamualhassan.cv',
+    url: 'https://prince-alhassan.vercel.app',
     images: [{ url: '/og.jpg', width: 1200, height: 627, alt: 'Prince Nasamu Alhassan presenting Nexus at the University of Ghana' }],
   },
   twitter: {
