@@ -5,6 +5,7 @@ const socials = [
   { label: 'GitHub', href: personalInfo.github },
   { label: 'Hugging Face', href: personalInfo.huggingface },
   { label: 'LinkedIn', href: personalInfo.linkedin },
+  { label: 'Text-only profile', href: '/llms.txt' },
 ]
 
 export default function Footer() {

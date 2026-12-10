@@ -3,6 +3,8 @@ import { Instrument_Serif, Inter_Tight, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import { SITE_URL } from '@/lib/site'
+import { buildStructuredData, profileDescription } from '@/lib/profile'
 
 const display = Instrument_Serif({
   subsets: ['latin', 'latin-ext'],
@@ -27,24 +29,47 @@ const jetbrains = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://prince-alhassan.vercel.app'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Prince Nasamu Alhassan · Accessibility and language technology for Africa',
+    default: 'Prince Nasamu Alhassan · Speech, translation and assistive AI',
     template: '%s · Prince Nasamu Alhassan',
   },
-  description:
-    'Prince Nasamu Alhassan is an independent researcher in Ghana building accessibility tools and language technology for African languages: Nexus, a voice-first assistant for blind users, open Kusaal translation and speech models, and voice-first systems for health and agriculture.',
-  keywords: ['accessibility', 'assistive technology', 'speech recognition', 'machine translation', 'African languages', 'Kusaal', 'Twi', 'Ghana'],
-  authors: [{ name: 'Prince Nasamu Alhassan' }],
+  description: profileDescription,
+  keywords: [
+    'Prince Nasamu Alhassan',
+    'AI researcher',
+    'speech recognition',
+    'text-to-speech',
+    'machine translation',
+    'low-resource languages',
+    'assistive technology',
+    'accessibility',
+    'Kusaal',
+    'Twi',
+  ],
+  authors: [{ name: 'Prince Nasamu Alhassan', url: SITE_URL }],
+  creator: 'Prince Nasamu Alhassan',
+  alternates: {
+    canonical: '/',
+    types: { 'text/markdown': '/llms.txt' },
+  },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: 'Prince Nasamu Alhassan · Independent researcher',
-    description: 'Speech, translation and assistive AI for African languages and the people mainstream technology leaves out.',
-    type: 'website',
-    url: 'https://prince-alhassan.vercel.app',
+    title: 'Prince Nasamu Alhassan · Independent AI researcher',
+    description:
+      'Speech, translation and assistive AI for low-resource languages and the people mainstream technology leaves out.',
+    type: 'profile',
+    firstName: 'Prince Nasamu',
+    lastName: 'Alhassan',
+    url: '/',
+    siteName: 'Prince Nasamu Alhassan',
     images: [{ url: '/og.jpg', width: 1200, height: 627, alt: 'Prince Nasamu Alhassan presenting Nexus at the University of Ghana' }],
   },
   twitter: {
     card: 'summary_large_image',
+    title: 'Prince Nasamu Alhassan · Independent AI researcher',
+    description:
+      'Speech, translation and assistive AI for low-resource languages and the people mainstream technology leaves out.',
     images: ['/og.jpg'],
   },
   verification: {
@@ -52,16 +77,23 @@ export const metadata: Metadata = {
   },
 }
 
+/*
+ * Runs before first paint. Sets the theme, marks that scripts run (`js`, which
+ * lets panels collapse) and, only for a real browser that allows motion, adds
+ * `motion` (which lets content animate in). Bots, headless tools, link
+ * previewers and reduced-motion users get the full page, fully visible.
+ */
+const HEAD_SCRIPT =
+  "(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');d.dataset.theme=t==='dark'?'dark':'light'}catch(e){d.dataset.theme='light'}d.classList.add('js');try{var n=navigator,ua=n.userAgent||'';if(!n.webdriver&&!/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|python|curl|wget|httpclient|electron|phantom|puppeteer|playwright|selenium/i.test(ua)&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion')}}catch(e){}})()"
+
+const structuredData = JSON.stringify(buildStructuredData()).replace(/</g, '\\u003c')
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}",
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
         <script
           defer
           src="https://analify.dev/a/analify-43241105a910.js"

@@ -72,7 +72,8 @@ export const skills: Record<string, string[]> = {
 }
 
 export type ProjectLink = { label: string; href: string }
-export type Metric = { label: string; value: string; unit?: string }
+/** `source` links to where the figure can be checked (repo, model card, dataset). */
+export type Metric = { label: string; value: string; unit?: string; source?: string }
 
 /** Which filter a project sits under on the Projects grid. */
 export type ProjectKind = 'accessibility' | 'language' | 'health' | 'product' | 'earlier'
@@ -136,7 +137,7 @@ export const nexus = {
   privacy:
     'Local-first, privacy-gated hybrid AI. Supported tasks, the money flow and Twi commands run on the phone. Before a request reaches the cloud planner, phone numbers, emails and account numbers are swapped for tags, and the real values are only put back into the action on the phone. The PIN never leaves the phone. Not every feature works offline.',
   metrics: [
-    { label: 'Automated tests passing', value: '2,000', unit: '+' },
+    { label: 'Automated tests passing', value: '2,000', unit: '+', source: 'https://github.com/NasamuAlhassan/Nexus' },
     { label: 'GB phone it runs on (Galaxy A20e)', value: '3' },
     { label: 'Rehearsal runs', value: '40' },
     { label: 'PIN appearances in logs', value: '0' },
@@ -169,6 +170,13 @@ export const nexus = {
       href: 'https://drive.google.com/file/d/171L07fyBxVv_R757-_4WdEzF0Mk-RmL9/view',
     },
     {
+      kind: 'Source code',
+      title: 'Read the code',
+      note: 'The Kotlin Android app, with its unit tests.',
+      cta: 'Open on GitHub',
+      href: 'https://github.com/NasamuAlhassan/Nexus',
+    },
+    {
       kind: 'Android app',
       title: 'Try the APK',
       note: 'Nexus for Android, 1.1 GB. An independent build, not an MTN product.',
@@ -177,6 +185,7 @@ export const nexus = {
     },
   ],
   links: [
+    { label: 'Source code', href: 'https://github.com/NasamuAlhassan/Nexus' },
     { label: 'Download the Android APK (1.1 GB)', href: 'https://drive.google.com/file/d/1m0UvroYYty5xisGbC0HXehdJRM1nNftS/view' },
   ] as ProjectLink[],
   photo: '/moments/tekyerema-pa-pitch.jpg',
@@ -200,6 +209,7 @@ export const projects: Project[] = [
       'A voice-first Android assistant for blind and low-vision users, in Asante Twi and Ghanaian English. You say what you want; it understands, plans, acts inside the phone and checks each step, stopping at the PIN, which you enter privately with the volume buttons. It reads messages, screens and documents aloud, describes images, recognises cedi notes, makes calls and sends messages, and works inside other apps. Local-first and privacy-gated: personal numbers are swapped for tags before anything reaches the cloud, and the PIN never leaves the phone. 2,000+ automated tests; runs on a 3 GB Samsung Galaxy A20e. Top-five finalist at the MTN Ghana Tɛkyerɛma Pa Hackathon 2026.',
     tags: ['Accessibility', 'Agentic AI', 'Android', 'Mobile money', 'Twi', 'Privacy'],
     links: [
+      { label: 'Code', href: 'https://github.com/NasamuAlhassan/Nexus' },
       { label: 'Demo video', href: 'https://drive.google.com/file/d/171L07fyBxVv_R757-_4WdEzF0Mk-RmL9/view' },
       { label: 'APK', href: 'https://drive.google.com/file/d/1m0UvroYYty5xisGbC0HXehdJRM1nNftS/view' },
     ],
@@ -856,7 +866,7 @@ export const education = [
   {
     institution: 'Osei Tutu Senior High School, Akropong',
     degree: 'WASSCE',
-    period: 'Completed 2025',
+    period: 'Completed',
     grade: '6 A1s, 2 B3s',
     details: null as string | null,
     highlights: [
@@ -892,12 +902,6 @@ export const certifications: Recognition[] = [
     title: 'Top-five finalist, InnoFemme Mobile Money Fraud Hackathon',
     issuer: 'KNUST, Kumasi, with Kyerɛ Me (team ECOP)',
     date: 'Nov 2026',
-    type: 'award',
-  },
-  {
-    title: 'MTN Ghana Foundation Bright Scholarship',
-    issuer: 'MTN Ghana Foundation, 2026 cohort',
-    date: '2026',
     type: 'award',
   },
   {
@@ -1067,14 +1071,14 @@ export const proof = [
 
 /** "At a glance" report grid. Each figure says what it measures. */
 export const glance: Metric[] = [
-  { label: 'Automated tests behind Nexus', value: '2,000', unit: '+' },
-  { label: 'Hours of Kusaal speech, released openly', value: '81.7', unit: 'h' },
-  { label: 'Parallel sentence pairs built', value: '48,000', unit: '+' },
-  { label: 'BLEU gained, English to Kusaal, on the Wikipedia benchmark', value: '12.8' },
-  { label: 'Ghanaian languages in one ASR model', value: '42' },
-  { label: 'Languages in the live speech service', value: '6' },
-  { label: 'Tests on Mabia AI (backend and frontend)', value: '297' },
-  { label: 'Tests on Farm to Market', value: '170' },
+  { label: 'Automated tests behind Nexus', value: '2,000', unit: '+', source: 'https://github.com/NasamuAlhassan/Nexus' },
+  { label: 'Hours of Kusaal speech, released openly', value: '81.7', unit: 'h', source: 'https://huggingface.co/datasets/PrinceAlhassanNasamu/kusaal-asr-dataset' },
+  { label: 'Parallel sentence pairs built', value: '48,000', unit: '+', source: 'https://huggingface.co/datasets/PrinceAlhassanNasamu/kusaal-english-parallel-corpus' },
+  { label: 'BLEU gained, English to Kusaal, on the Wikipedia benchmark', value: '12.8', source: 'https://huggingface.co/datasets/PrinceAlhassanNasamu/kusaal-wikipedia-benchmark' },
+  { label: 'Ghanaian languages in one ASR model', value: '42', source: 'https://huggingface.co/PrinceAlhassanNasamu/kasa42-asr' },
+  { label: 'Languages in the live speech service', value: '6', source: 'https://huggingface.co/spaces/PrinceAlhassanNasamu/tekyerema-lang' },
+  { label: 'Tests on Mabia AI (backend and frontend)', value: '297', source: 'https://github.com/NasamuAlhassan/Mabia-AI' },
+  { label: 'Tests on Farm to Market', value: '170', source: 'https://github.com/NasamuAlhassan/F2M' },
 ]
 
 /** The partner call to action. */

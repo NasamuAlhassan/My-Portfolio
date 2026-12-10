@@ -1,17 +1,17 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useReveal } from '@/components/motion/useReveal'
 import { corpusSources, corpusTotalLabel } from '@/lib/data'
-
-const EASE = [0.22, 1, 0.36, 1] as const
 
 // One colour per source, in data order, darkest first.
 const SHADES = ['#1D4A2F', '#3E8C5C', '#8FBFA3', '#6BAE87', '#A8CBB6', '#C7D9CC']
 
 export default function CorpusBar() {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.4 })
+  // Bars render at full width in the HTML; they only grow in from zero in a
+  // real browser, when the chart starts below the fold.
+  const phase = useReveal(ref, { rootMargin: '0px 0px -25% 0px' })
   const [active, setActive] = useState<number | null>(null)
 
   return (
@@ -28,24 +28,26 @@ export default function CorpusBar() {
       {/* Stacked bar */}
       <div className="flex h-14 w-full gap-px overflow-hidden rounded-sm bg-stone">
         {corpusSources.map((s, i) => (
-          <motion.div
+          <div
             key={s.name}
-            initial={{ flexGrow: 0 }}
-            animate={inView ? { flexGrow: s.share } : undefined}
-            transition={{ duration: 1.1, delay: 0.12 + i * 0.09, ease: EASE }}
             onMouseEnter={() => setActive(i)}
             onMouseLeave={() => setActive(null)}
             style={{
               backgroundColor: SHADES[i % SHADES.length],
               flexBasis: 0,
+              flexGrow: phase === 'armed' ? 0 : s.share,
               opacity: active === null || active === i ? 1 : 0.45,
+              transition:
+                phase === 'shown'
+                  ? `flex-grow 1.1s cubic-bezier(0.22, 1, 0.36, 1) ${0.12 + i * 0.09}s, opacity 0.3s`
+                  : 'opacity 0.3s',
             }}
-            className="relative cursor-default transition-opacity duration-300"
+            className="relative cursor-default"
           >
             <span className="sr-only">
               {s.name}: {s.share}%
             </span>
-          </motion.div>
+          </div>
         ))}
       </div>
 
