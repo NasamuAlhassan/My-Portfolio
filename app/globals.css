@@ -264,3 +264,53 @@
   .eq-bar { display: inline-block; width: 3px; height: 14px; border-radius: 2px; background: currentColor; transform-origin: bottom; animation: eq 0.9s ease-in-out infinite; }
   .ping-ring { animation: ping-ring 1.8s ease-out infinite; }
 }
+
+/* ------------------------------------------------------------------ */
+/*  Motion that never hides content from readers                       */
+/*                                                                      */
+/*  Everything is visible in the server-rendered HTML. The head script  */
+/*  in app/layout.tsx adds `js` when scripts run and `motion` only in a */
+/*  real browser that allows motion (not bots, headless tools or        */
+/*  reduced-motion users). Only then do elements hide and animate.      */
+/* ------------------------------------------------------------------ */
+
+[data-reveal='armed'] {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 14px));
+}
+[data-reveal='shown'] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+}
+
+/* Hero entrance: CSS only, so the first paint is already the final layout. */
+@keyframes hero-in {
+  from { opacity: 0; translate: 0 var(--hero-y, 12px); }
+}
+@keyframes hero-card-in {
+  from { opacity: 0; translate: 0 28px; rotate: 0deg; }
+}
+.motion .hero-in {
+  animation: hero-in var(--hero-dur, 0.7s) cubic-bezier(0.22, 1, 0.36, 1) var(--hero-delay, 0s) both;
+}
+.motion .hero-card-in {
+  animation: hero-card-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+/* Collapsible panels: the text stays in the page (readable by search
+   engines, AI readers and find-in-page tools); only its height collapses. */
+.collapse-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.collapse-body > .collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.js .collapse-body[data-open='false'] {
+  grid-template-rows: 0fr;
+}

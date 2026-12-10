@@ -1,4 +1,4 @@
-import { ArrowUpRight, FileText, Github, Linkedin, Mail, Layers, Play } from 'lucide-react'
+import { AlignLeft, ArrowUpRight, FileText, Github, Linkedin, Mail, Layers, Play } from 'lucide-react'
 import Reveal from '@/components/motion/Reveal'
 import { nexus, personalInfo } from '@/lib/data'
 
@@ -91,6 +91,7 @@ export default function StartHere() {
             {[
               { href: personalInfo.github, label: 'GitHub', icon: <Github size={17} /> },
               { href: personalInfo.linkedin, label: 'LinkedIn', icon: <Linkedin size={17} /> },
+              { href: '/llms.txt', label: 'Text-only profile', icon: <AlignLeft size={17} /> },
             ].map((l) => (
               <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-5 py-2.5 font-sans text-[15px] font-bold text-ink transition-colors hover:bg-ink hover:text-paper">
                 {l.icon} {l.label}
