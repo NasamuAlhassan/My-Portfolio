@@ -74,8 +74,8 @@ export default function StartHere() {
                   {t.icon}
                 </span>
                 <span className="relative">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">{t.label}</span>
-                  <span className={`mt-1.5 block font-serif text-xl leading-tight sm:text-2xl ${t.tone}`}>{t.title}</span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">{t.label}</span>{' '}
+                  <span className={`mt-1.5 block font-serif text-xl leading-tight sm:text-2xl ${t.tone}`}>{t.title}</span>{' '}
                   <span className="mt-1.5 hidden font-sans text-[13px] leading-snug text-white/75 sm:block">{t.note}</span>
                 </span>
               </a>

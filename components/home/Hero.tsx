@@ -38,7 +38,7 @@ export default function Hero() {
           <h1 className="hero-in" style={enter(0.1, 12, 0.7)}>
             <span className="block font-serif text-[2.6rem] leading-[0.95] tracking-[-0.02em] text-ink sm:text-6xl">
               {personalInfo.name}
-            </span>
+            </span>{' '}
             <span className="mt-3 block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-kred sm:text-xs sm:tracking-[0.2em]">
               {positioning.eyebrow}
             </span>
