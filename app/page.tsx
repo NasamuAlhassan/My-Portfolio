@@ -70,15 +70,15 @@ export default function Home() {
         </div>
       </section>
 
-      <Research />
-      <Vision />
-      <OpenResources />
-      <About />
       <Experience />
-      <Skills />
+      <Research />
+      <OpenResources />
       <Recognition />
-      <Moments />
       <Education />
+      <About />
+      <Skills />
+      <Vision />
+      <Moments />
       <Certifications />
       <Partner />
     </>

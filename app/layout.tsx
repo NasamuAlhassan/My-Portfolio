@@ -31,7 +31,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Prince Nasamu Alhassan · Speech, translation and assistive AI',
+    default: 'Prince Nasamu Alhassan · Machine learning researcher and engineer',
     template: '%s · Prince Nasamu Alhassan',
   },
   description: profileDescription,
@@ -55,9 +55,9 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   openGraph: {
-    title: 'Prince Nasamu Alhassan · Independent AI researcher',
+    title: 'Prince Nasamu Alhassan · Machine learning researcher and engineer',
     description:
-      'Speech, translation and assistive AI for low-resource languages and the people mainstream technology leaves out.',
+      'Speech recognition, speech synthesis and translation for low-resource languages, shipped inside working apps. 400+ Nexus users, 40+ open models, one speech model for 42 languages.',
     type: 'profile',
     firstName: 'Prince Nasamu',
     lastName: 'Alhassan',
@@ -67,9 +67,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Prince Nasamu Alhassan · Independent AI researcher',
+    title: 'Prince Nasamu Alhassan · Machine learning researcher and engineer',
     description:
-      'Speech, translation and assistive AI for low-resource languages and the people mainstream technology leaves out.',
+      'Speech recognition, speech synthesis and translation for low-resource languages, shipped inside working apps. 400+ Nexus users, 40+ open models, one speech model for 42 languages.',
     images: ['/og.jpg'],
   },
   verification: {

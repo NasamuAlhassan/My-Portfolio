@@ -7,7 +7,7 @@ export default function Vision() {
     <section id="vision" className="rule veil-warm">
       <div className="max-w-content mx-auto px-5 sm:px-6 py-20 sm:py-24">
         <Reveal>
-          <p className="section-label">06 · Vision</p>
+          <p className="section-label">11 · Vision</p>
         </Reveal>
         <Reveal delay={0.08}>
           <h2 className="section-heading-sm mt-5 mb-6">Where this is going</h2>

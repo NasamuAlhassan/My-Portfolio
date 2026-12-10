@@ -19,7 +19,7 @@ const METHOD = [
   {
     n: '03',
     title: 'Measuring narrator leakage',
-    body: 'Several languages in the 42-language speech corpus contain the same scripture read by different narrators, so a random split can put identical text on both sides. The splits were rebuilt to be source-disjoint, and the leaked and honest WER were reported side by side.',
+    body: 'Several languages in the 42-language speech corpus contain the same scripture read by different narrators, so a random split can put identical text on both sides. The splits were rebuilt to be book-disjoint and a matched experiment measured the effect: honest minus leaked WER was -0.7 points (95% CI -1.4 to +0.1), so no measurable leakage advantage at this scale. Three independent test draws gave 30.3%, 30.0% and 30.2% WER.',
   },
   {
     n: '04',
@@ -35,6 +35,16 @@ const METHOD = [
     n: '06',
     title: 'Keeping the letters a tokenizer drops',
     body: 'The existing Kusaal voice silently deleted ɔ, ɛ and ʋ, which appear in 99.5% of verses. Extending its vocabulary from 28 to 37 tokens, while keeping the trained embeddings, puts them back.',
+  },
+  {
+    n: '07',
+    title: 'Catching a contaminated test set',
+    body: 'All 803 transcripts in the official KasaSpeech test set also appear in its training split, so it is reported separately. The same overlap explained why 5-gram KenLM rescoring looked helpful; on clean validation it hurt (WER 0.408 against 0.272 greedy), so it was dropped.',
+  },
+  {
+    n: '08',
+    title: 'Teaching a speech model to stay quiet',
+    body: 'The clinical speech model wrote text on near-silent audio: 30% false triggers on 0.6-second clips. Adding empty-label silence and noise rows to training brought false triggers to 0% on all three silence slices.',
   },
 ]
 
@@ -74,7 +84,7 @@ export default function Research() {
 
         {/* Method, on request */}
         <div className="mt-12">
-          <Disclosure label="Six decisions that changed the numbers" hint="Why the scores moved, step by step" openLabel="Hide the decisions">
+          <Disclosure label="Eight decisions that changed the numbers" hint="Why the scores moved, step by step" openLabel="Hide the decisions">
             <ol className="grid gap-4 md:grid-cols-2">
               {METHOD.map((step) => (
                 <li key={step.n} className="card flex gap-4 p-6">
@@ -102,14 +112,24 @@ export default function Research() {
               {preprint.title}
             </a>
             <p className="mt-2 font-mono text-[11px] text-ink-faint">
-              {preprint.venue} · {preprint.date} · doi:{preprint.doi}
+              {preprint.authorship} · {preprint.venue} · {preprint.date} · doi:{preprint.doi}
             </p>
+            <a
+              href={preprint.earlier.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-block font-mono text-[11px] text-forest underline-offset-4 hover:underline"
+            >
+              {preprint.earlier.label} (doi:{preprint.earlier.doi})
+            </a>
             <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-faint">Papers in preparation</p>
             <p className="mt-4 max-w-reading font-sans text-[15px] leading-[1.7] text-ink-muted">{papers.status}</p>
             <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-faint">Talk</p>
             <p className="mt-3 max-w-reading font-sans text-[15px] leading-[1.7] text-ink-muted">
               Presented the Kusaal-English MT work at the Google Research Africa Monthly Student Tech-Talk,
-              AICC Accra, 31 July 2026, and at a GhanaNLP community session.
+              AICC Accra, 31 July 2026, and at a GhanaNLP community session. The speech evaluation work
+              (book-disjoint splits, contamination checks, silence safety slices) is written up in the model
+              cards on Hugging Face.
             </p>
           </Reveal>
           <ol className="grid gap-3">

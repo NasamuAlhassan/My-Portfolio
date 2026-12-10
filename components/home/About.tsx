@@ -8,7 +8,7 @@ export default function About() {
     <section id="about" className="rule">
       <div className="max-w-content mx-auto px-5 sm:px-6 py-20 sm:py-24">
         <Reveal>
-          <p className="section-label">08 · About</p>
+          <p className="section-label">09 · About</p>
         </Reveal>
 
         <div className="mt-8 grid gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:gap-20">
@@ -28,7 +28,8 @@ export default function About() {
           <Reveal delay={0.18}>
             <dl className="grid grid-cols-2 gap-3 lg:grid-cols-1">
               {[
-                ['Based in', 'Accra, Ghana'],
+                ['Role', 'Machine learning researcher and engineer'],
+                ['Based in', 'Accra, Ghana (open to remote)'],
                 ['From', 'Bawku, Upper East'],
                 ['Studying', personalInfo.degree],
                 ['CGPA', `${personalInfo.gpa} / 4.0`],

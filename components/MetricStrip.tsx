@@ -53,12 +53,12 @@ export default function MetricStrip({
               href={m.source}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`Check it: source for ${m.label}`}
               className={`mt-2 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em] ${
                 dark ? 'text-signal hover:text-white' : 'text-forest hover:text-ink'
               }`}
             >
               Check it
-              <span className="sr-only">: source for {m.label}</span>
               <ArrowUpRight size={11} aria-hidden />
             </a>
           )}
