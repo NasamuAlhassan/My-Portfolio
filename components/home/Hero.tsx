@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react'
 import type { CSSProperties } from 'react'
-import { nexus, personalInfo, positioning, proof } from '@/lib/data'
+import { heroStats, nexus, personalInfo, positioning, proof } from '@/lib/data'
 
 /** Entrance timing for the CSS-only hero animation (see globals.css). */
 const enter = (delay: number, y = 12, dur = 0.7) =>
@@ -35,13 +35,18 @@ export default function Hero() {
 
       <div className="relative mx-auto grid max-w-content items-center gap-12 px-5 pb-16 pt-28 sm:px-6 sm:pt-32 lg:min-h-[86svh] lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-20">
         <div>
-          <p className="hero-in section-label" style={enter(0.1, 0, 0.6)}>
-            <span className="text-ink">{personalInfo.name}</span> · {positioning.eyebrow}
-          </p>
+          <h1 className="hero-in" style={enter(0.1, 12, 0.7)}>
+            <span className="block font-serif text-[2.6rem] leading-[0.95] tracking-[-0.02em] text-ink sm:text-6xl">
+              {personalInfo.name}
+            </span>
+            <span className="mt-3 block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-kred sm:text-xs sm:tracking-[0.2em]">
+              {positioning.eyebrow}
+            </span>
+          </h1>
 
-          <h1
-            className="hero-in display-xl mt-6 text-ink"
-            style={{ fontSize: 'clamp(2.9rem, 7.4vw, 6.6rem)', ...enter(0.15, 24, 0.9) }}
+          <p
+            className="hero-in display-xl mt-7 text-ink"
+            style={{ fontSize: 'clamp(2.1rem, 4.6vw, 4.1rem)', ...enter(0.2, 24, 0.9) }}
           >
             {plain}
             <em className="relative whitespace-nowrap text-forest">
@@ -51,7 +56,7 @@ export default function Hero() {
                 aria-hidden
               />
             </em>
-          </h1>
+          </p>
 
           <p
             className="hero-in mt-7 max-w-[52ch] font-sans text-base leading-[1.6] text-ink-muted sm:text-lg"
@@ -59,6 +64,18 @@ export default function Hero() {
           >
             {positioning.support}
           </p>
+
+          <ul className="hero-in mt-8 grid max-w-[600px] grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4" style={enter(0.52)}>
+            {heroStats.map((m) => (
+              <li key={m.label} className="border-l-2 border-gold pl-3">
+                <p className="num font-serif text-3xl leading-none text-ink sm:text-[2.1rem]">
+                  {m.value}
+                  {m.unit && <span className="text-forest">{m.unit}</span>}
+                </p>
+                <p className="mt-1.5 font-sans text-[12.5px] leading-snug text-ink-muted">{m.label}</p>
+              </li>
+            ))}
+          </ul>
 
           <div className="hero-in mt-9 flex flex-wrap items-center gap-3" style={enter(0.6)}>
             <a href="#nexus" className="btn-primary">

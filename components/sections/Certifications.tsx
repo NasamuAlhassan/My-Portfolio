@@ -98,7 +98,7 @@ export default function Certifications() {
     <section className="rule">
       <div className="max-w-content mx-auto px-5 sm:px-6 py-20 sm:py-24">
         <Reveal>
-          <p className="section-label mb-8">14 · Credentials</p>
+          <p className="section-label mb-8">13 · Credentials</p>
           <h2 className="section-heading-sm -mt-2 mb-10">Credentials and certificates.</h2>
         </Reveal>
 

@@ -6,7 +6,7 @@ export default function Education() {
     <section id="education" className="rule">
       <div className="max-w-content mx-auto px-5 sm:px-6 py-20 sm:py-24">
         <Reveal>
-          <p className="section-label mb-8">13 · Education</p>
+          <p className="section-label mb-8">08 · Education</p>
         </Reveal>
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -17,7 +17,7 @@ export default function Education() {
                   <h3 className="font-serif text-2xl leading-snug text-ink md:text-3xl">
                     {entry.institution}
                   </h3>
-                  <p className="mt-2 font-mono text-[11px] text-ink-faint">{entry.period}</p>
+                  {entry.period && <p className="mt-2 font-mono text-[11px] text-ink-faint">{entry.period}</p>}
                 </div>
 
                 <div>

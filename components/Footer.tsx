@@ -9,6 +9,7 @@ const socials = [
 ]
 
 export default function Footer() {
+  const updated = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
   return (
     <footer className="bg-paper">
       <div className="mx-auto flex max-w-content flex-col gap-8 px-5 py-12 sm:px-6 md:flex-row md:items-end md:justify-between">
@@ -21,6 +22,7 @@ export default function Footer() {
             </a>
           </p>
           <p className="mt-1 font-sans text-sm text-ink-faint">{personalInfo.affiliations.join(' · ')}</p>
+          <p className="mt-1 font-sans text-sm text-ink-faint">Updated {updated}</p>
         </div>
 
         <div className="flex flex-wrap gap-x-6 gap-y-2">

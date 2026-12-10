@@ -8,6 +8,7 @@ import {
   certifications,
   education,
   experience,
+  glance,
   nexus,
   openResources,
   papers,
@@ -21,11 +22,13 @@ import {
 } from '@/lib/data'
 import { SITE_URL } from '@/lib/site'
 
+export const profileRole = 'Machine Learning Researcher and Engineer'
+
 export const profileHeadline =
-  'Independent AI researcher building speech recognition, machine translation and assistive technology for low-resource languages.'
+  'Machine learning researcher and engineer working on speech recognition, speech synthesis and machine translation for low-resource languages, and on AI products for health, accessibility and finance.'
 
 export const profileDescription =
-  'Independent AI researcher building speech, translation and assistive technology for low-resource languages. Built Nexus, a voice-first Android assistant for blind users (top-five finalist, MTN Ghana Tɛkyerɛma Pa Hackathon 2026), and released open Kusaal-English translation, an 81.7-hour speech dataset and a 42-language speech recognition model.'
+  'Machine learning researcher and engineer (speech recognition, speech synthesis, machine translation). Co-built Nexus, a voice assistant for blind and low-vision users with 400+ users; trained KASA-42, one speech model for 42 languages (30.2% WER, 96.8% language ID); released 40+ open models, an 81.7-hour speech dataset and a sole-author preprint.'
 
 const metricLine = (m: Metric) => `${m.label}: ${m.value}${m.unit ?? ''}${m.source ? ` (${m.source})` : ''}`
 
@@ -36,7 +39,7 @@ export function buildProfileText(): string {
 
   line(`# ${personalInfo.name}`)
   line()
-  line(`> ${profileHeadline} Based in Accra, Ghana.`)
+  line(`> ${profileHeadline} Based in Accra, Ghana; open to remote work.`)
   line()
   line(`- Website: ${SITE_URL}`)
   line(`- Email: ${personalInfo.email}`)
@@ -45,7 +48,14 @@ export function buildProfileText(): string {
   line(`- Hugging Face (models, datasets, demos): ${personalInfo.huggingface}`)
   line(`- LinkedIn: ${personalInfo.linkedin}`)
   line()
-  line('This is the text version of the portfolio, generated from the same data as the web page.')
+  line(
+    `This is the text version of the portfolio, generated from the same data as the web page. Updated ${new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}.`,
+  )
+  line()
+
+  line('## Key numbers')
+  line()
+  for (const m of glance) line(`- ${metricLine(m)}`)
   line()
 
   line('## Summary')
@@ -79,7 +89,9 @@ export function buildProfileText(): string {
 
   line('## Research')
   line()
-  line(`- Preprint: "${preprint.title}", ${preprint.venue}, ${preprint.date}. DOI ${preprint.doi}. ${preprint.href}`)
+  line(
+    `- Preprint (${preprint.authorship.toLowerCase()}): "${preprint.title}", ${preprint.venue}, ${preprint.date}. DOI ${preprint.doi}. ${preprint.href}. ${preprint.earlier.label}: DOI ${preprint.earlier.doi}.`,
+  )
   line(`- Papers in preparation: ${papers.titles.map((t) => `"${t}"`).join('; ')}. ${papers.status}`)
   for (const t of certifications.filter((c) => c.type === 'talk')) {
     line(`- Talk: "${t.title}", ${t.issuer}${t.date ? `, ${t.date}` : ''}`)
@@ -193,7 +205,7 @@ export function buildStructuredData() {
         url: SITE_URL,
         email: `mailto:${personalInfo.email}`,
         image: `${SITE_URL}/og.jpg`,
-        jobTitle: 'Independent AI Researcher',
+        jobTitle: profileRole,
         description: profileHeadline,
         homeLocation: { '@type': 'Place', name: 'Accra, Ghana' },
         affiliation: [
@@ -224,7 +236,7 @@ export function buildStructuredData() {
         publisher: { '@type': 'Organization', name: 'Research Square' },
         identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: preprint.doi },
         url: preprint.href,
-        sameAs: `https://doi.org/${preprint.doi}`,
+        sameAs: [`https://doi.org/${preprint.doi}`, preprint.earlier.href],
       },
       {
         '@type': 'SoftwareApplication',
