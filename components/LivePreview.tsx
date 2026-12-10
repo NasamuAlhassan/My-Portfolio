@@ -148,8 +148,9 @@ export default function LivePreview({
             target="_blank"
             rel="noopener noreferrer"
             className="absolute inset-0 z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-forest"
-            aria-label={`Open ${title} in a new tab`}
-          />
+          >
+            <span className="sr-only">Open the live {title} app ({host}) in a new tab</span>
+          </a>
         </div>
       </div>
     </div>

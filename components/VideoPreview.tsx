@@ -94,7 +94,7 @@ export default function VideoPreview({
       </div>
       <figcaption className="mt-3 flex items-center justify-between gap-4">
         <span className={`font-sans text-sm ${dark ? 'text-white/55' : 'text-ink-muted'}`}>
-          {playing ? caption : 'Press play to load the video'}
+          {playing ? caption : `${caption} Press play to load the video.`}
         </span>
         <a
           href={href}

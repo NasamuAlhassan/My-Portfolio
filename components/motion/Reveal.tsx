@@ -1,10 +1,12 @@
 'use client'
 
-import { useRef, type ReactNode } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useRef, type CSSProperties, type ReactNode } from 'react'
+import { useReveal } from './useReveal'
 
-const EASE = [0.22, 1, 0.36, 1] as const
-
+/**
+ * Fades content up as it scrolls into view. Content is visible in the
+ * server-rendered HTML; see useReveal for when it is hidden and animated.
+ */
 export default function Reveal({
   children,
   delay = 0,
@@ -19,17 +21,16 @@ export default function Reveal({
   once?: boolean
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once, amount: 0.18 })
+  const phase = useReveal(ref, { once })
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      initial={{ opacity: 0, y }}
-      animate={inView ? { opacity: 1, y: 0 } : undefined}
-      transition={{ duration: 0.6, delay, ease: EASE }}
+      data-reveal={phase}
       className={className}
+      style={{ '--reveal-delay': `${delay}s`, '--reveal-y': `${y}px` } as CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }

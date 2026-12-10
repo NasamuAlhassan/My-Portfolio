@@ -126,7 +126,7 @@ export default function Nexus() {
                   <ArrowUpRight size={15} />
                 </a>
               </div>
-              <ul className="mt-8 grid gap-3 md:grid-cols-2">
+              <ul className="mt-8 grid gap-3 md:grid-cols-3">
                 {nexus.more.map((m) => (
                   <li key={m.href}>
                     <a

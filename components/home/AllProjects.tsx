@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import { motion, AnimatePresence, LayoutGroup } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { motion, LayoutGroup } from 'framer-motion'
 import { ArrowUpRight, Plus } from 'lucide-react'
 import { projects, projectKindLabels, type Project, type ProjectKind } from '@/lib/data'
 
@@ -29,8 +29,22 @@ function badgeClass(status = ''): string {
   return 'bg-paper-warm text-ink-muted'
 }
 
-function Row({ project, open, onToggle }: { project: Project; open: boolean; onToggle: () => void }) {
+function Row({
+  project,
+  open,
+  onToggle,
+  mounted,
+}: {
+  project: Project
+  open: boolean
+  onToggle: () => void
+  mounted: boolean
+}) {
   const lead = project.metrics?.[0]
+  const panelId = `project-${project.id}`
+  // Closed rows keep their full text in the page (for search engines and AI
+  // readers); they only collapse in height and drop out of the tab order.
+  const inertProps = mounted && !open ? ({ inert: '' } as Record<string, string>) : {}
   return (
     <div className="relative border-b border-stone">
       <span
@@ -41,6 +55,7 @@ function Row({ project, open, onToggle }: { project: Project; open: boolean; onT
       <button
         onClick={onToggle}
         aria-expanded={open}
+        aria-controls={panelId}
         className="group grid w-full gap-3 py-6 text-left transition-colors duration-300 hover:bg-paper-warm/70 md:grid-cols-[190px_minmax(0,1fr)_150px_70px_112px] md:items-center md:gap-6 md:pl-6 md:pr-3"
       >
         <span className={`badge ${badgeClass(project.status)}`}>{project.status ?? projectKindLabels[project.kind]}</span>
@@ -70,59 +85,51 @@ function Row({ project, open, onToggle }: { project: Project; open: boolean; onT
         </span>
       </button>
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: EASE }}
-            className="overflow-hidden"
-          >
-            <div className="grid gap-8 pb-8 md:grid-cols-[190px_minmax(0,1fr)] md:gap-6 md:pl-6 md:pr-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em]" style={{ color: KIND_COLOUR[project.kind] }}>
-                {projectKindLabels[project.kind]}
-              </span>
-              <div>
-                <p className="max-w-[72ch] font-sans text-[15px] leading-[1.75] text-ink-muted">{project.description}</p>
+      <div id={panelId} className="collapse-body" data-open={open ? 'true' : 'false'} {...inertProps}>
+        <div className="collapse-inner">
+          <div className="grid gap-8 pb-8 md:grid-cols-[190px_minmax(0,1fr)] md:gap-6 md:pl-6 md:pr-3">
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em]" style={{ color: KIND_COLOUR[project.kind] }}>
+              {projectKindLabels[project.kind]}
+            </span>
+            <div>
+              <p className="max-w-[72ch] font-sans text-[15px] leading-[1.75] text-ink-muted">{project.description}</p>
 
-                {project.metrics && project.metrics.length > 0 && (
-                  <div className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
-                    {project.metrics.map((m) => (
-                      <div key={m.label}>
-                        <p className="num font-sans text-3xl font-extrabold tracking-[-0.03em] text-ink">
-                          {m.value}
-                          {m.unit && <span className="ml-0.5 text-forest-lift">{m.unit}</span>}
-                        </p>
-                        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">{m.label}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
+              {project.metrics && project.metrics.length > 0 && (
+                <div className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+                  {project.metrics.map((m) => (
+                    <div key={m.label}>
+                      <p className="num font-sans text-3xl font-extrabold tracking-[-0.03em] text-ink">
+                        {m.value}
+                        {m.unit && <span className="ml-0.5 text-forest-lift">{m.unit}</span>}
+                      </p>
+                      <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">{m.label}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
 
-                <p className="tag-line mt-6">{project.tags.join(' · ')}</p>
+              <p className="tag-line mt-6">{project.tags.join(' · ')}</p>
 
-                {project.links.length > 0 && (
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {project.links.map((l) => (
-                      <a
-                        key={l.label}
-                        href={l.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-stone px-3.5 py-1.5 font-sans text-[13px] font-semibold text-ink transition-colors hover:border-ink hover:text-forest"
-                      >
-                        {l.label}
-                        <ArrowUpRight size={13} />
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
+              {project.links.length > 0 && (
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {project.links.map((l) => (
+                    <a
+                      key={l.label}
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-stone px-3.5 py-1.5 font-sans text-[13px] font-semibold text-ink transition-colors hover:border-ink hover:text-forest"
+                    >
+                      {l.label}
+                      <ArrowUpRight size={13} />
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
@@ -130,6 +137,8 @@ function Row({ project, open, onToggle }: { project: Project; open: boolean; onT
 export default function AllProjects() {
   const [filter, setFilter] = useState<ProjectKind | 'all'>('all')
   const [openId, setOpenId] = useState<number | null>(null)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
   const shown = filter === 'all' ? projects : projects.filter((p) => p.kind === filter)
 
   return (
@@ -169,7 +178,7 @@ export default function AllProjects() {
 
       <div className="border-t border-stone">
         {shown.map((p) => (
-          <Row key={p.id} project={p} open={openId === p.id} onToggle={() => setOpenId(openId === p.id ? null : p.id)} />
+          <Row key={p.id} project={p} mounted={mounted} open={openId === p.id} onToggle={() => setOpenId(openId === p.id ? null : p.id)} />
         ))}
       </div>
     </>
