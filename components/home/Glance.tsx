@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react'
 import Counter from '@/components/motion/Counter'
 import Reveal from '@/components/motion/Reveal'
 import { glance } from '@/lib/data'
@@ -32,6 +33,18 @@ export default function Glance() {
                 {m.unit && <span className="ml-0.5 text-white/80">{m.unit}</span>}
               </p>
               <p className="mt-3 font-sans text-[13px] leading-snug text-white/75">{m.label}</p>
+              {m.source && (
+                <a
+                  href={m.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em] text-gold/80 hover:text-gold"
+                >
+                  Check it
+                  <span className="sr-only">: source for {m.label}</span>
+                  <ArrowUpRight size={11} aria-hidden />
+                </a>
+              )}
             </Reveal>
           ))}
         </div>
